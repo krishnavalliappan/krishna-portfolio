@@ -11,23 +11,30 @@ export function slugify(text: string) {
 }
 
 export function createSlugger() {
-  const seen = new Map<string, number>()
+  const used = new Set<string>()
   return (text: string) => {
     const base = slugify(text) || "section"
-    const count = seen.get(base) ?? 0
-    seen.set(base, count + 1)
-    return count === 0 ? base : `${base}-${count}`
+    let id = base
+    for (let count = 1; used.has(id); count++) id = `${base}-${count}`
+    used.add(id)
+    return id
   }
 }
 
 function plainText(markdown: string) {
+  const codeSpans: string[] = []
   return markdown
+    .replace(/`([^`]*)`/g, (_, code: string) => {
+      codeSpans.push(code)
+      return `\u0000${codeSpans.length - 1}\u0000`
+    })
+    .replace(/\[\^[^\]]+\]/g, "")
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/<[^>]+>/g, "")
-    .replace(/`([^`]*)`/g, "$1")
     .replace(/(\*\*|__|\*|_|~~)(.+?)\1/g, "$2")
     .replace(/\\([\\`*_{}[\]()#+\-.!~])/g, "$1")
+    .replace(/\u0000(\d+)\u0000/g, (_, index: string) => codeSpans[Number(index)])
     .trim()
 }
 
@@ -73,6 +80,7 @@ type HastNode = {
 
 function hastText(node: HastNode): string {
   if (node.type === "text") return node.value ?? ""
+  if (node.properties?.dataFootnoteRef) return ""
   return (node.children ?? []).map(hastText).join("")
 }
 
