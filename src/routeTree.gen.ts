@@ -14,6 +14,8 @@ import { Route as PlaygroundRouteImport } from './routes/playground'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as ResumeDotjsonRouteImport } from './routes/resume[.]json'
 import { Route as ResumeDottxtRouteImport } from './routes/resume[.]txt'
+import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiCodexActivityRouteImport } from './routes/api.codex-activity'
 import { Route as ApiGithubActivityRouteImport } from './routes/api.github-activity'
 import { Route as ApiSpotifyRouteImport } from './routes/api.spotify'
@@ -44,6 +46,16 @@ const ResumeDotjsonRoute = ResumeDotjsonRouteImport.update({
 const ResumeDottxtRoute = ResumeDottxtRouteImport.update({
   id: '/resume.txt',
   path: '/resume.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RssDotxmlRoute = RssDotxmlRouteImport.update({
+  id: '/rss.xml',
+  path: '/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiCodexActivityRoute = ApiCodexActivityRouteImport.update({
@@ -83,6 +95,8 @@ export interface FileRoutesByFullPath {
   '/resume': typeof ResumeRoute
   '/resume.json': typeof ResumeDotjsonRoute
   '/resume.txt': typeof ResumeDottxtRoute
+  '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/codex-activity': typeof ApiCodexActivityRoute
   '/api/github-activity': typeof ApiGithubActivityRoute
   '/api/spotify': typeof ApiSpotifyRoute
@@ -96,6 +110,8 @@ export interface FileRoutesByTo {
   '/resume': typeof ResumeRoute
   '/resume.json': typeof ResumeDotjsonRoute
   '/resume.txt': typeof ResumeDottxtRoute
+  '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/codex-activity': typeof ApiCodexActivityRoute
   '/api/github-activity': typeof ApiGithubActivityRoute
   '/api/spotify': typeof ApiSpotifyRoute
@@ -110,6 +126,8 @@ export interface FileRoutesById {
   '/resume': typeof ResumeRoute
   '/resume.json': typeof ResumeDotjsonRoute
   '/resume.txt': typeof ResumeDottxtRoute
+  '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/codex-activity': typeof ApiCodexActivityRoute
   '/api/github-activity': typeof ApiGithubActivityRoute
   '/api/spotify': typeof ApiSpotifyRoute
@@ -125,6 +143,8 @@ export interface FileRouteTypes {
     | '/resume'
     | '/resume.json'
     | '/resume.txt'
+    | '/rss.xml'
+    | '/sitemap.xml'
     | '/api/codex-activity'
     | '/api/github-activity'
     | '/api/spotify'
@@ -138,6 +158,8 @@ export interface FileRouteTypes {
     | '/resume'
     | '/resume.json'
     | '/resume.txt'
+    | '/rss.xml'
+    | '/sitemap.xml'
     | '/api/codex-activity'
     | '/api/github-activity'
     | '/api/spotify'
@@ -151,6 +173,8 @@ export interface FileRouteTypes {
     | '/resume'
     | '/resume.json'
     | '/resume.txt'
+    | '/rss.xml'
+    | '/sitemap.xml'
     | '/api/codex-activity'
     | '/api/github-activity'
     | '/api/spotify'
@@ -165,6 +189,8 @@ export interface RootRouteChildren {
   ResumeRoute: typeof ResumeRoute
   ResumeDotjsonRoute: typeof ResumeDotjsonRoute
   ResumeDottxtRoute: typeof ResumeDottxtRoute
+  RssDotxmlRoute: typeof RssDotxmlRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiCodexActivityRoute: typeof ApiCodexActivityRoute
   ApiGithubActivityRoute: typeof ApiGithubActivityRoute
   ApiSpotifyRoute: typeof ApiSpotifyRoute
@@ -208,6 +234,20 @@ declare module '@tanstack/react-router' {
       path: '/resume.txt'
       fullPath: '/resume.txt'
       preLoaderRoute: typeof ResumeDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rss.xml': {
+      id: '/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/rss.xml'
+      preLoaderRoute: typeof RssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/codex-activity': {
@@ -261,6 +301,8 @@ const rootRouteChildren: RootRouteChildren = {
   ResumeRoute: ResumeRoute,
   ResumeDotjsonRoute: ResumeDotjsonRoute,
   ResumeDottxtRoute: ResumeDottxtRoute,
+  RssDotxmlRoute: RssDotxmlRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiCodexActivityRoute: ApiCodexActivityRoute,
   ApiGithubActivityRoute: ApiGithubActivityRoute,
   ApiSpotifyRoute: ApiSpotifyRoute,

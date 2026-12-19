@@ -35,6 +35,12 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: ibmPlexSansCss },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: `Writing - ${site.name}`,
+        href: "/rss.xml",
+      },
     ],
   }),
   notFoundComponent: () => (
