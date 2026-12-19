@@ -1,9 +1,11 @@
 import { defineCollection, defineConfig } from "@content-collections/core"
 import { compileMDX } from "@content-collections/mdx"
 import rehypePrettyCode from "rehype-pretty-code"
+import remarkGfm from "remark-gfm"
 import { z } from "zod"
 
 import { prettyCodeOptions } from "./src/content/code-theme"
+import { extractToc, readingMinutes, rehypeHeadingIds } from "./src/content/toc"
 
 const baseSchema = z.object({
   title: z.string().min(1),
@@ -16,7 +18,8 @@ const baseSchema = z.object({
 })
 
 const mdxOptions = {
-  rehypePlugins: [[rehypePrettyCode, prettyCodeOptions]],
+  remarkPlugins: [remarkGfm],
+  rehypePlugins: [rehypeHeadingIds, [rehypePrettyCode, prettyCodeOptions]],
 } satisfies Parameters<typeof compileMDX>[2]
 
 const writing = defineCollection({
@@ -27,6 +30,8 @@ const writing = defineCollection({
   transform: async (document, context) => ({
     ...document,
     slug: document._meta.path,
+    toc: extractToc(document.content),
+    readingMinutes: readingMinutes(document.content),
     body: await compileMDX(context, document, mdxOptions),
   }),
 })
