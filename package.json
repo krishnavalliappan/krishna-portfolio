@@ -16,6 +16,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "resume:pdf": "tsx scripts/generate-resume-pdf.ts",
+    "og:image": "tsx scripts/generate-og-image.ts",
     "codex:sync": "tsx scripts/sync-codex-usage.ts",
     "codex:install": "tsx scripts/install-codex-sync.ts",
     "spotify:authorize": "tsx scripts/authorize-spotify.ts"
