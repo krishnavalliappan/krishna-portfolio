@@ -17,6 +17,8 @@ const baseSchema = z.object({
   content: z.string().min(1),
 })
 
+const skipDraftsInProduction = process.env.NODE_ENV === "production"
+
 const mdxOptions = {
   remarkPlugins: [remarkGfm],
   rehypePlugins: [rehypeHeadingIds, [rehypePrettyCode, prettyCodeOptions]],
@@ -27,13 +29,16 @@ const writing = defineCollection({
   directory: "content/writing",
   include: "**/*.mdx",
   schema: baseSchema.extend({ image: z.string().optional() }),
-  transform: async (document, context) => ({
-    ...document,
-    slug: document._meta.path,
-    toc: extractToc(document.content),
-    readingMinutes: readingMinutes(document.content),
-    body: await compileMDX(context, document, mdxOptions),
-  }),
+  transform: async (document, context) => {
+    if (document.draft && skipDraftsInProduction) return context.skip("draft")
+    return {
+      ...document,
+      slug: document._meta.path,
+      toc: extractToc(document.content),
+      readingMinutes: readingMinutes(document.content),
+      body: await compileMDX(context, document, mdxOptions),
+    }
+  },
 })
 
 const caseStudies = defineCollection({
@@ -46,11 +51,14 @@ const caseStudies = defineCollection({
     outcome: z.string().min(1),
     image: z.string().optional(),
   }),
-  transform: async (document, context) => ({
-    ...document,
-    slug: document._meta.path,
-    body: await compileMDX(context, document, mdxOptions),
-  }),
+  transform: async (document, context) => {
+    if (document.draft && skipDraftsInProduction) return context.skip("draft")
+    return {
+      ...document,
+      slug: document._meta.path,
+      body: await compileMDX(context, document, mdxOptions),
+    }
+  },
 })
 
 export default defineConfig({ content: [writing, caseStudies] })
