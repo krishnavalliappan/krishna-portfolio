@@ -20,6 +20,7 @@ import { Route as ApiCodexActivityRouteImport } from './routes/api.codex-activit
 import { Route as ApiGithubActivityRouteImport } from './routes/api.github-activity'
 import { Route as ApiSpotifyRouteImport } from './routes/api.spotify'
 import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
+import { Route as WritingIndexRouteImport } from './routes/writing.index'
 import { Route as WritingSlugRouteImport } from './routes/writing.$slug'
 import { Route as ApiInternalCodexSyncRouteImport } from './routes/api.internal.codex-sync'
 
@@ -78,6 +79,11 @@ const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
   path: '/case-studies/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WritingIndexRoute = WritingIndexRouteImport.update({
+  id: '/writing/',
+  path: '/writing/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WritingSlugRoute = WritingSlugRouteImport.update({
   id: '/writing/$slug',
   path: '/writing/$slug',
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/api/spotify': typeof ApiSpotifyRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/writing/$slug': typeof WritingSlugRoute
+  '/writing/': typeof WritingIndexRoute
   '/api/internal/codex-sync': typeof ApiInternalCodexSyncRoute
 }
 export interface FileRoutesByTo {
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/api/spotify': typeof ApiSpotifyRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/writing/$slug': typeof WritingSlugRoute
+  '/writing': typeof WritingIndexRoute
   '/api/internal/codex-sync': typeof ApiInternalCodexSyncRoute
 }
 export interface FileRoutesById {
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/api/spotify': typeof ApiSpotifyRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/writing/$slug': typeof WritingSlugRoute
+  '/writing/': typeof WritingIndexRoute
   '/api/internal/codex-sync': typeof ApiInternalCodexSyncRoute
 }
 export interface FileRouteTypes {
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/api/spotify'
     | '/case-studies/$slug'
     | '/writing/$slug'
+    | '/writing/'
     | '/api/internal/codex-sync'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -165,6 +175,7 @@ export interface FileRouteTypes {
     | '/api/spotify'
     | '/case-studies/$slug'
     | '/writing/$slug'
+    | '/writing'
     | '/api/internal/codex-sync'
   id:
     | '__root__'
@@ -180,6 +191,7 @@ export interface FileRouteTypes {
     | '/api/spotify'
     | '/case-studies/$slug'
     | '/writing/$slug'
+    | '/writing/'
     | '/api/internal/codex-sync'
   fileRoutesById: FileRoutesById
 }
@@ -196,6 +208,7 @@ export interface RootRouteChildren {
   ApiSpotifyRoute: typeof ApiSpotifyRoute
   CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
   WritingSlugRoute: typeof WritingSlugRoute
+  WritingIndexRoute: typeof WritingIndexRoute
   ApiInternalCodexSyncRoute: typeof ApiInternalCodexSyncRoute
 }
 
@@ -278,6 +291,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaseStudiesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/writing/': {
+      id: '/writing/'
+      path: '/writing'
+      fullPath: '/writing/'
+      preLoaderRoute: typeof WritingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/writing/$slug': {
       id: '/writing/$slug'
       path: '/writing/$slug'
@@ -308,6 +328,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSpotifyRoute: ApiSpotifyRoute,
   CaseStudiesSlugRoute: CaseStudiesSlugRoute,
   WritingSlugRoute: WritingSlugRoute,
+  WritingIndexRoute: WritingIndexRoute,
   ApiInternalCodexSyncRoute: ApiInternalCodexSyncRoute,
 }
 export const routeTree = rootRouteImport
