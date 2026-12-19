@@ -25,7 +25,7 @@ pnpm test:e2e
 ## Content and resume
 
 - Profile, experience, projects, and skills: `src/content/site.ts`
-- Writing release snapshots: generated from the sibling `personal-blogs` repository
+- Writing: MDX posts in `content/writing/` (workflow in `content/writing/README.md`), with `/rss.xml` and `/sitemap.xml` generated from the content
 - Case studies: `content/case-studies/`
 - HTML resume: `/resume`
 - Machine-readable resume: `/resume.txt` and `/resume.json`
