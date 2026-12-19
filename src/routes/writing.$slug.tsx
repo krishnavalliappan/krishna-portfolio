@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router"
 import { allWritings } from "content-collections"
 
 import { ContentPage } from "@/components/site/content-page"
+import { articleHead } from "@/lib/seo"
 
 export const Route = createFileRoute("/writing/$slug")({
   loader: ({ params }) => {
@@ -12,12 +13,10 @@ export const Route = createFileRoute("/writing/$slug")({
     if (!article) throw notFound()
     return article
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData?.title ?? "Writing"} - Krishnakumar Valliappan` },
-      { name: "description", content: loaderData?.summary },
-    ],
-  }),
+  head: ({ loaderData }) =>
+    loaderData
+      ? articleHead(loaderData)
+      : { meta: [{ title: "Writing - Krishnakumar Valliappan" }] },
   component: WritingPage,
 })
 

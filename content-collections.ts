@@ -23,7 +23,7 @@ const writing = defineCollection({
   name: "writing",
   directory: "content/writing",
   include: "**/*.mdx",
-  schema: baseSchema,
+  schema: baseSchema.extend({ image: z.string().optional() }),
   transform: async (document, context) => ({
     ...document,
     slug: document._meta.path,

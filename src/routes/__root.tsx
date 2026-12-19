@@ -4,6 +4,7 @@ import { useEffect } from "react"
 
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { site } from "@/content/site"
+import { defaultOgImage } from "@/lib/seo"
 
 import ibmPlexSansLatinWoff2 from "@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url"
 import ibmPlexSansCss from "@fontsource-variable/ibm-plex-sans/wght.css?url"
@@ -20,7 +21,7 @@ export const Route = createRootRoute({
       { property: "og:title", content: site.title },
       { property: "og:description", content: site.description },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://www.krishnakumar.dev/og.svg" },
+      { property: "og:image", content: defaultOgImage },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -34,7 +35,6 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: ibmPlexSansCss },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "canonical", href: site.website },
     ],
   }),
   notFoundComponent: () => (
