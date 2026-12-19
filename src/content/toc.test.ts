@@ -116,6 +116,75 @@ describe("rehypeHeadingIds", () => {
   })
 })
 
+describe("heading ids for technical headings", () => {
+  it("keeps angle brackets inside code spans out of the id the same way on both sides", () => {
+    const markdown = "## Use `Array<T>` safely"
+    const tree = {
+      type: "root",
+      children: [
+        {
+          type: "element",
+          tagName: "h2",
+          children: [
+            { type: "text", value: "Use " },
+            {
+              type: "element",
+              tagName: "code",
+              children: [{ type: "text", value: "Array<T>" }],
+            },
+            { type: "text", value: " safely" },
+          ],
+        },
+      ],
+    }
+    rehypeHeadingIds()(tree)
+    const [item] = extractToc(markdown)
+    expect(item.text).toBe("Use Array<T> safely")
+    expect(
+      (tree.children[0] as { properties?: { id?: string } }).properties?.id
+    ).toBe(item.id)
+  })
+
+  it("ignores footnote references in headings", () => {
+    const tree = {
+      type: "root",
+      children: [
+        {
+          type: "element",
+          tagName: "h2",
+          children: [
+            { type: "text", value: "Caching" },
+            {
+              type: "element",
+              tagName: "sup",
+              children: [
+                {
+                  type: "element",
+                  tagName: "a",
+                  properties: { dataFootnoteRef: true },
+                  children: [{ type: "text", value: "1" }],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    }
+    rehypeHeadingIds()(tree)
+    const [item] = extractToc("## Caching[^cache]")
+    expect(item).toEqual({ id: "caching", text: "Caching", depth: 2 })
+    expect(
+      (tree.children[0] as { properties?: { id?: string } }).properties?.id
+    ).toBe("caching")
+  })
+
+  it("never repeats an id when a heading already ends in a number", () => {
+    expect(
+      extractToc("## Notes\n## Notes\n## Notes 1").map((item) => item.id)
+    ).toEqual(["notes", "notes-1", "notes-1-1"])
+  })
+})
+
 describe("createSlugger", () => {
   it("falls back to a stable id for headings with no letters", () => {
     const slug = createSlugger()
