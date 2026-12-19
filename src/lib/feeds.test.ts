@@ -85,6 +85,7 @@ describe("buildSitemap", () => {
     expect(texts(doc, "loc")).toEqual([
       "https://www.krishnakumar.dev/",
       "https://www.krishnakumar.dev/resume",
+      "https://www.krishnakumar.dev/writing",
       "https://www.krishnakumar.dev/case-studies/sample-study",
       "https://www.krishnakumar.dev/writing/newer-post",
       "https://www.krishnakumar.dev/writing/older-post",

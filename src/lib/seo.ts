@@ -1,7 +1,7 @@
 import { site } from "@/content/site"
 
 export const siteOrigin = site.website
-export const defaultOgImage = `${siteOrigin}/og.svg`
+export const defaultOgImage = `${siteOrigin}/og.png`
 
 export function absoluteUrl(path: string) {
   return new URL(path, siteOrigin).toString()

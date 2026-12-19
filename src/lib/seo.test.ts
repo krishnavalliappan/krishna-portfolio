@@ -38,7 +38,7 @@ describe("articleHead", () => {
 
   it("falls back to the site image when the post has none", () => {
     expect(meta(articleHead(article), "og:image")).toBe(
-      "https://www.krishnakumar.dev/og.svg"
+      "https://www.krishnakumar.dev/og.png"
     )
   })
 

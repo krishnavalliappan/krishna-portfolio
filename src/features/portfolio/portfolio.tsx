@@ -33,6 +33,8 @@ import type { CareerCommit } from "@/features/portfolio/career-log"
 import { careerLog } from "@/features/portfolio/career-log"
 import { skillIcons } from "@/features/portfolio/skill-icons"
 import { SpotifyCard } from "@/features/spotify/spotify-card"
+import { PostList } from "@/features/writing/post-list"
+import { listPosts } from "@/lib/posts"
 import { getUtcOffsetLabel, getViewerOffsetDelta } from "@/lib/timezone"
 
 function GitHubIcon({ className }: { className?: string }) {
@@ -592,57 +594,13 @@ function Writing() {
         label="Writing"
         title="Written after the incident, not before."
       />
-      <div className="border bg-card">
-        <div className="flex items-center gap-2 border-b px-4 py-3 font-mono text-xs sm:px-6">
-          <span className="text-primary">$</span>
-          <span>ls ~/writing</span>
-          <span className="ml-auto text-muted-foreground">
-            total {allWritings.filter((article) => !article.draft).length}
-          </span>
-        </div>
-        {allWritings
-          .filter((article) => !article.draft)
-          .map((article, index) => (
-            <a
-              key={article.slug}
-              href={`/writing/${article.slug}`}
-              className="group grid gap-4 border-b px-4 py-7 transition-colors hover:bg-secondary/60 sm:grid-cols-[4rem_1fr_auto] sm:items-center sm:px-6"
-            >
-              <span className="font-mono text-xs text-primary">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span>
-                <span className="block text-xl font-medium tracking-tight">
-                  {article.title}
-                </span>
-                <span className="mt-2 block max-w-4xl text-sm leading-6 text-muted-foreground">
-                  {article.summary}
-                </span>
-                <span className="mt-4 flex flex-wrap gap-1.5">
-                  {article.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="border px-2 py-0.5 font-mono text-xs text-muted-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </span>
-              </span>
-              <ArrowUpRight
-                className="hidden size-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:block"
-                aria-hidden="true"
-              />
-            </a>
-          ))}
-        <div
-          aria-hidden="true"
-          className="flex items-center gap-2 px-4 py-3 font-mono text-xs sm:px-6"
-        >
-          <span className="text-primary">$</span>
-          <span className="h-4 w-1.5 animate-pulse bg-primary" />
-        </div>
-      </div>
+      <PostList posts={listPosts(allWritings)} />
+      <a
+        href="/writing"
+        className="mt-6 inline-flex min-h-11 items-center font-mono text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+      >
+        cd ~/writing →
+      </a>
     </section>
   )
 }

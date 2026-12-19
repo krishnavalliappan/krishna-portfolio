@@ -61,6 +61,7 @@ export function buildSitemap(collections: {
   const urls: Array<{ loc: string; lastmod?: string }> = [
     { loc: absoluteUrl("/") },
     { loc: absoluteUrl("/resume") },
+    { loc: absoluteUrl("/writing") },
     ...published(collections.caseStudies).map((entry) => ({
       loc: absoluteUrl(`/case-studies/${entry.slug}`),
       lastmod: entry.updatedAt ?? entry.publishedAt,

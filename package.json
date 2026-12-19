@@ -16,6 +16,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "resume:pdf": "tsx scripts/generate-resume-pdf.ts",
+    "og:image": "tsx scripts/generate-og-image.ts",
     "codex:sync": "tsx scripts/sync-codex-usage.ts",
     "codex:install": "tsx scripts/install-codex-sync.ts",
     "spotify:authorize": "tsx scripts/authorize-spotify.ts"
@@ -42,6 +43,7 @@
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
     "rehype-pretty-code": "^0.14.6",
+    "remark-gfm": "^4.0.1",
     "shadcn": "^4.24.1",
     "shiki": "^4.6.1",
     "tailwind-merge": "^3.7.3",
