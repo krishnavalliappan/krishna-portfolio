@@ -78,4 +78,5 @@ export const codeTheme = {
 export const prettyCodeOptions: PrettyCodeOptions = {
   theme: codeTheme,
   keepBackground: false,
+  defaultLang: { block: "plaintext" },
 }
