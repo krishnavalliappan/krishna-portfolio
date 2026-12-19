@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 140" width="720" height="140" font-family="IBM Plex Sans, sans-serif" font-size="15">
+  <rect width="720" height="140" fill="#f5f3ee"/>
+  <g fill="#fbfaf6" stroke="#b9b8ad">
+    <rect x="10" y="40" width="112" height="56"/>
+    <rect x="156" y="40" width="112" height="56"/>
+    <rect x="302" y="40" width="112" height="56"/>
+    <rect x="448" y="40" width="112" height="56" fill="#e3eddf" stroke="#036819"/>
+    <rect x="594" y="40" width="112" height="56"/>
+  </g>
+  <g stroke="#4f584f" stroke-width="1.25">
+    <path d="M122 68h30M268 68h30M414 68h30M560 68h30"/>
+  </g>
+  <g fill="#0c140c" text-anchor="middle">
+    <text x="66" y="73">Idea</text>
+    <text x="212" y="73">Branch</text>
+    <text x="358" y="73">Preview</text>
+    <text x="504" y="73">Checks</text>
+    <text x="650" y="73">Merge</text>
+  </g>
+</svg>
