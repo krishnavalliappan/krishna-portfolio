@@ -26,7 +26,7 @@ function plainText(markdown: string) {
   return markdown
     .replace(/`([^`]*)`/g, (_, code: string) => {
       codeSpans.push(code)
-      return `\u0000${codeSpans.length - 1}\u0000`
+      return `\uE000${codeSpans.length - 1}\uE000`
     })
     .replace(/\[\^[^\]]+\]/g, "")
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
@@ -34,7 +34,10 @@ function plainText(markdown: string) {
     .replace(/<[^>]+>/g, "")
     .replace(/(\*\*|__|\*|_|~~)(.+?)\1/g, "$2")
     .replace(/\\([\\`*_{}[\]()#+\-.!~])/g, "$1")
-    .replace(/\u0000(\d+)\u0000/g, (_, index: string) => codeSpans[Number(index)])
+    .replace(
+      /\uE000(\d+)\uE000/g,
+      (_, index: string) => codeSpans[Number(index)]
+    )
     .trim()
 }
 
