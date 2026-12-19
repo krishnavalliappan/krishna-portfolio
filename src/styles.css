@@ -303,3 +303,13 @@ body.xray [data-xray]::before {
     break-inside: avoid;
   }
 }
+
+[data-rehype-pretty-code-figure] :is(pre, span) {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+
+.dark [data-rehype-pretty-code-figure] :is(pre, span) {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
